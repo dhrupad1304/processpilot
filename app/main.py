@@ -93,6 +93,10 @@ def create_app(db_path: str | None = None, llm: Watsonx | None = None) -> FastAP
     process = load_process()
     orders = {o["order_id"]: o for o in json.loads((ROOT / "data" / "orders.json").read_text())}
     llm = llm or Watsonx()
+    # Demo mode hands both keys to every visitor, so it is only for the synthetic data in this repo.
+    demo = os.getenv("DEMO_MODE", "").lower() == "true"
+    if demo:
+        llm.disable()  # Anonymous visitors must not be able to spend the owner's watsonx.ai quota.
     path = db_path or os.getenv("DB_PATH", str(ROOT / "processpilot.db"))
 
     def db() -> sqlite3.Connection:
@@ -125,7 +129,18 @@ def create_app(db_path: str | None = None, llm: Watsonx | None = None) -> FastAP
 
     @app.get("/health", include_in_schema=False)
     def health():
-        return {"ok": True, "granite": llm.enabled}
+        return {"ok": True, "granite": llm.enabled, "demo": demo}
+
+    if demo:
+        @app.get("/demo", include_in_schema=False)
+        def demo_keys():
+            return {"customer_key": os.getenv("CUSTOMER_API_KEY", ""), "agent_key": os.getenv("AGENT_API_KEY", "")}
+
+        @app.post("/demo/reset", include_in_schema=False)
+        def demo_reset():
+            with db() as con:
+                con.execute("DELETE FROM cases")
+            return {"ok": True}
 
     @app.post("/user-assist/refunds", operation_id="submit_refund_request", response_model=CaseResult, dependencies=[customer],
               description="Submit a refund request and get the decision. Needs the order number, the order email and the "

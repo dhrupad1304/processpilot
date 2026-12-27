@@ -7,8 +7,10 @@ section{background:#fff;padding:20px;border:1px solid #e0e0e0}h2{margin:0 0 4px;
 label{display:block;font-size:14px;margin-top:10px}input,textarea{width:100%;padding:9px;border:1px solid #8d8d8d;font:inherit}
 button{margin-top:12px;padding:9px 16px;background:#0f62fe;color:#fff;border:0;font:inherit;cursor:pointer}button.alt{background:#fff;color:#0f62fe;border:1px solid #0f62fe}
 :focus-visible{outline:3px solid #0f62fe;outline-offset:2px}.out{margin-top:12px;padding:12px;background:#edf5ff;white-space:pre-wrap;overflow-wrap:anywhere}.out:empty{display:none}
-.case{display:block;width:100%;text-align:left;background:#fff;color:#161616;border:1px solid #c6c6c6}.muted{color:#525252;font-size:14px;margin:0}
-</style></head><body><header><h1>ProcessPilot</h1><p>Refund process automation. Fictional company, synthetic data.</p></header><main>
+.case{display:block;width:100%;text-align:left;background:#fff;color:#161616;border:1px solid #c6c6c6}[hidden]{display:none!important}#demo{max-width:1200px;margin:24px auto 0;padding:0 24px}#demo p{margin:0}
+.muted{color:#525252;font-size:14px;margin:0}
+</style></head><body><header><h1>ProcessPilot</h1><p>Refund process automation. Fictional company, synthetic data.</p></header><div id="demo" hidden><p>Public demo. Everything here is made up, and all visitors share the same cases. Try <b>ORD-1001</b> (approved), or <b>ORD-1002</b> with <b>ravi@example.com</b> (needs review), then load the review queue.</p><button id="reset" class="alt">Reset demo</button></div>
+<main>
 <section><h2>User Assist</h2><p class="muted">For customers</p>
 <label>Customer key<input id="ck" type="password" autocomplete="off"></label>
 <form id="rf"><h3>Request a refund</h3><label>Order number<input name="order_id" value="ORD-1001" required></label>
@@ -38,5 +40,8 @@ $('load').onclick=()=>{$('act').hidden=true;run($('bo'),load)};
 function open(id){current=id;$('act').hidden=true;run($('bo'),async()=>{const b=await api('/agent-assist/cases/'+id,$('ak').value);$('act').hidden=false;
  return `SUMMARY\n${b.summary}\n\nNEXT STEP\n${b.next_best_action}\n\nPOLICY ${b.policy.section}: ${b.policy.title}\n${b.policy.text}\n\nDRAFT REPLY\n${b.draft_reply}`})}
 const decide=approve=>run($('bo'),async()=>{const c=await api(`/agent-assist/cases/${current}/decision`,$('ak').value,{approve,note:$('note').value});$('act').hidden=true;$('note').value='';await load();return `${c.case_id}: ${label(c.status)}`});
+async function startDemo(){if(!(await api('/health','')).demo)return;const k=await api('/demo','');$('ck').value=k.customer_key;$('ak').value=k.agent_key;
+ $('ck').parentElement.hidden=$('ak').parentElement.hidden=true;$('demo').hidden=false}
+$('reset').onclick=async()=>{await api('/demo/reset','',{});location.reload()};startDemo().catch(()=>{});
 $('yes').onclick=()=>decide(true);$('no').onclick=()=>decide(false);
 </script></body></html>

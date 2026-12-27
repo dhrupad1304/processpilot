@@ -1,0 +1,18 @@
+# Render Blueprint for a free public demo. See "Deploy" in README.md.
+services:
+  - type: web
+    name: processpilot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: DEMO_MODE
+        value: "true"
+      - key: CUSTOMER_API_KEY
+        generateValue: true
+      - key: AGENT_API_KEY
+        generateValue: true

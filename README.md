@@ -77,8 +77,14 @@ Create a watsonx.ai project and an IBM Cloud API key. Add them to `.env` with th
 available in your region. Run the evaluation again and add the Granite numbers above.
 
 ### 2. Deploy
-Orchestrate and Assistant need a public HTTPS address. The `Dockerfile` can be used with IBM Cloud Code Engine or a similar
-host. Set the `.env` values as secrets there. SQLite loses its data when a container restarts, so run one instance for the
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/dhrupad1304/processpilot)
+
+`render.yaml` sets up a free public demo on Render with random keys. In demo mode every visitor gets both keys, Granite is
+off, and anyone can reset the cases, so keep it to this synthetic data. The free plan sleeps after 15 minutes without
+visitors, so the first page load can be slow.
+
+Orchestrate and Assistant also need a public HTTPS address. For those, set `DEMO_MODE` to `false` and add your watsonx.ai
+values as secrets in Render. The `Dockerfile` is there for other hosts, such as IBM Cloud Code Engine. SQLite loses its data when a container restarts, so run one instance for the
 demo and use a managed database for anything real.
 
 ```bash
@@ -112,6 +118,7 @@ Follow [assistant/SETUP.md](assistant/SETUP.md).
 | OpenAPI files | Valid OpenAPI 3.0. Not yet used by a live instance |
 | Granite calls | Tested against a mock. Not yet run on watsonx.ai |
 | Assistant actions | Written as steps. Not yet built |
+| Render settings | Commands tested locally. Not yet deployed |
 | Dockerfile | Not yet built |
 
 Update this table as you complete each part.

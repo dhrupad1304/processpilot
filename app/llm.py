@@ -16,6 +16,9 @@ class Watsonx:
         self.client = client or httpx.Client(timeout=30)
         self._token, self._expires = "", 0.0
 
+    def disable(self) -> None:
+        self.key = ""
+
     @property
     def enabled(self) -> bool:
         return bool(self.key and self.project and self.model)
