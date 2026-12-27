@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProcessPilot</title><style>
+:root{color-scheme:light}*{box-sizing:border-box}body{font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;margin:0;background:#f4f4f4;color:#161616}
+header{background:#161616;color:#fff;padding:14px 24px}header h1{font-size:20px;margin:0}header p{margin:0;color:#c6c6c6;font-size:14px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px;padding:24px;max-width:1200px;margin:auto}
+section{background:#fff;padding:20px;border:1px solid #e0e0e0}h2{margin:0 0 4px;font-size:20px}h3{font-size:16px;margin:20px 0 4px}
+label{display:block;font-size:14px;margin-top:10px}input,textarea{width:100%;padding:9px;border:1px solid #8d8d8d;font:inherit}
+button{margin-top:12px;padding:9px 16px;background:#0f62fe;color:#fff;border:0;font:inherit;cursor:pointer}button.alt{background:#fff;color:#0f62fe;border:1px solid #0f62fe}
+:focus-visible{outline:3px solid #0f62fe;outline-offset:2px}.out{margin-top:12px;padding:12px;background:#edf5ff;white-space:pre-wrap;overflow-wrap:anywhere}.out:empty{display:none}
+.case{display:block;width:100%;text-align:left;background:#fff;color:#161616;border:1px solid #c6c6c6}.muted{color:#525252;font-size:14px;margin:0}
+</style></head><body><header><h1>ProcessPilot</h1><p>Refund process automation. Fictional company, synthetic data.</p></header><main>
+<section><h2>User Assist</h2><p class="muted">For customers</p>
+<label>Customer key<input id="ck" type="password" autocomplete="off"></label>
+<form id="rf"><h3>Request a refund</h3><label>Order number<input name="order_id" value="ORD-1001" required></label>
+<label>Order email<input name="email" type="email" value="asha@example.com" required></label>
+<label>What went wrong?<textarea name="message" rows="2" required>The speaker arrived with a cracked case</textarea></label>
+<button>Request refund</button><div class="out" id="ro" role="status"></div></form>
+<form id="pf"><h3>Ask about the policy</h3><label>Question<input name="question" value="How long do I have to return an item?" required></label>
+<button>Ask</button><div class="out" id="po" role="status"></div></form></section>
+<section><h2>Agent Assist</h2><p class="muted">For support agents</p>
+<label>Agent key<input id="ak" type="password" autocomplete="off"></label><button id="load">Load review queue</button>
+<div id="q"></div><div class="out" id="bo" role="status"></div>
+<div id="act" hidden><label>Decision note<input id="note" placeholder="Why you decided this"></label>
+<button id="yes">Approve refund</button> <button id="no" class="alt">Decline</button></div></section></main>
+<script>
+const $=id=>document.getElementById(id);let current=null;
+async function api(path,key,body){const r=await fetch(path,{method:body?'POST':'GET',headers:{'x-api-key':key,'content-type':'application/json'},body:body&&JSON.stringify(body)});
+ const d=await r.json();if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'Please check the form values');return d}
+const label=s=>({approved:'Approved',rejected:'Declined',pending_review:'Waiting for review'})[s];
+async function run(out,fn){out.textContent='Working…';try{out.textContent=await fn()}catch(e){out.textContent=e.message}}
+$('rf').onsubmit=e=>{e.preventDefault();run($('ro'),async()=>{const c=await api('/user-assist/refunds',$('ck').value,Object.fromEntries(new FormData(e.target)));
+ return `${label(c.status)}\n${c.explanation}\nCase ${c.case_id}, policy section ${c.policy_section}`})};
+$('pf').onsubmit=e=>{e.preventDefault();run($('po'),async()=>{const a=await api('/user-assist/policy',$('ck').value,Object.fromEntries(new FormData(e.target)));
+ return a.answer+(a.policy_section?`\nPolicy section ${a.policy_section}`:'')})};
+async function load(){const d=await api('/agent-assist/queue',$('ak').value);$('q').replaceChildren(...d.cases.map(c=>{const b=document.createElement('button');b.className='case';
+ b.textContent=`${c.case_id}: ${c.order_id}, ${c.reason.replaceAll('_',' ')}`;b.onclick=()=>open(c.case_id);return b}));return d.cases.length?`${d.cases.length} waiting. Choose a case.`:'No cases are waiting.'}
+$('load').onclick=()=>{$('act').hidden=true;run($('bo'),load)};
+function open(id){current=id;$('act').hidden=true;run($('bo'),async()=>{const b=await api('/agent-assist/cases/'+id,$('ak').value);$('act').hidden=false;
+ return `SUMMARY\n${b.summary}\n\nNEXT STEP\n${b.next_best_action}\n\nPOLICY ${b.policy.section}: ${b.policy.title}\n${b.policy.text}\n\nDRAFT REPLY\n${b.draft_reply}`})}
+const decide=approve=>run($('bo'),async()=>{const c=await api(`/agent-assist/cases/${current}/decision`,$('ak').value,{approve,note:$('note').value});$('act').hidden=true;$('note').value='';await load();return `${c.case_id}: ${label(c.status)}`});
+$('yes').onclick=()=>decide(true);$('no').onclick=()=>decide(false);
+</script></body></html>

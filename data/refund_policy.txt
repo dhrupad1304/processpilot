@@ -1,0 +1,19 @@
+DEMO REFUND POLICY (fictional company, synthetic data)
+
+1. Change of mind
+Customers can return an unused item within 14 days of delivery for a full refund.
+
+2. Damaged or wrong items
+Damaged, defective or wrong items can be refunded when reported within 30 days of delivery. Later reports are reviewed by a support agent.
+
+3. Missing deliveries
+If a parcel has not arrived, support checks the delivery with the courier before refunding.
+
+4. Final sale
+Final-sale items cannot be returned for a change of mind. They can still be refunded when damaged or wrong.
+
+5. Duplicate refunds
+An order can be refunded only once.
+
+6. Approval and payment
+Refunds up to INR 5,000 that meet this policy are approved automatically. Larger amounts, unclear reasons and customers with three or more refunds in 90 days need approval from a support agent. Approved refunds go to the original payment method in 5 to 7 working days.

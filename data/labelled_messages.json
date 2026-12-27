@@ -1,0 +1,202 @@
+[
+ {
+  "text": "The speaker arrived with a cracked case",
+  "reason": "damaged",
+  "set": "easy"
+ },
+ {
+  "text": "It stopped working after one day",
+  "reason": "damaged",
+  "set": "easy"
+ },
+ {
+  "text": "The screen is broken",
+  "reason": "damaged",
+  "set": "easy"
+ },
+ {
+  "text": "My mixer is defective and smells of burning",
+  "reason": "damaged",
+  "set": "easy"
+ },
+ {
+  "text": "There is a big dent and it won't switch on",
+  "reason": "damaged",
+  "set": "easy"
+ },
+ {
+  "text": "You sent me the wrong colour",
+  "reason": "wrong_item",
+  "set": "easy"
+ },
+ {
+  "text": "I ordered size 9 but got size 7",
+  "reason": "wrong_item",
+  "set": "easy"
+ },
+ {
+  "text": "This is not the item I ordered",
+  "reason": "wrong_item",
+  "set": "easy"
+ },
+ {
+  "text": "Received a lamp instead of headphones",
+  "reason": "wrong_item",
+  "set": "easy"
+ },
+ {
+  "text": "The box had a different model inside",
+  "reason": "wrong_item",
+  "set": "easy"
+ },
+ {
+  "text": "My parcel never arrived",
+  "reason": "not_delivered",
+  "set": "easy"
+ },
+ {
+  "text": "It says delivered but I have not received anything",
+  "reason": "not_delivered",
+  "set": "easy"
+ },
+ {
+  "text": "Still waiting for my order, where is it",
+  "reason": "not_delivered",
+  "set": "easy"
+ },
+ {
+  "text": "The package is missing",
+  "reason": "not_delivered",
+  "set": "easy"
+ },
+ {
+  "text": "The courier marked it delivered but nobody came",
+  "reason": "not_delivered",
+  "set": "easy"
+ },
+ {
+  "text": "I don't need it anymore",
+  "reason": "changed_mind",
+  "set": "easy"
+ },
+ {
+  "text": "I changed my mind",
+  "reason": "changed_mind",
+  "set": "easy"
+ },
+ {
+  "text": "Found a cheaper one elsewhere",
+  "reason": "changed_mind",
+  "set": "easy"
+ },
+ {
+  "text": "It doesn't suit my room, I want to return it",
+  "reason": "changed_mind",
+  "set": "easy"
+ },
+ {
+  "text": "Bought it by mistake, please take it back",
+  "reason": "changed_mind",
+  "set": "easy"
+ },
+ {
+  "text": "Hello",
+  "reason": "other",
+  "set": "easy"
+ },
+ {
+  "text": "Can you help me with my order",
+  "reason": "other",
+  "set": "easy"
+ },
+ {
+  "text": "I want my money back",
+  "reason": "other",
+  "set": "easy"
+ },
+ {
+  "text": "This is unacceptable",
+  "reason": "other",
+  "set": "easy"
+ },
+ {
+  "text": "Please call me",
+  "reason": "other",
+  "set": "easy"
+ },
+ {
+  "text": "It makes a horrible rattling sound and the lid won't close",
+  "reason": "damaged",
+  "set": "hard"
+ },
+ {
+  "text": "Dead on arrival, no lights at all",
+  "reason": "damaged",
+  "set": "hard"
+ },
+ {
+  "text": "The fabric is torn along one side",
+  "reason": "damaged",
+  "set": "hard"
+ },
+ {
+  "text": "I asked for black and this one is blue",
+  "reason": "wrong_item",
+  "set": "hard"
+ },
+ {
+  "text": "Somebody else's order was in my box",
+  "reason": "wrong_item",
+  "set": "hard"
+ },
+ {
+  "text": "This is the 1 litre model, I paid for the 2 litre",
+  "reason": "wrong_item",
+  "set": "hard"
+ },
+ {
+  "text": "Tracking has been stuck for nine days",
+  "reason": "not_delivered",
+  "set": "hard"
+ },
+ {
+  "text": "My neighbour checked, there is nothing at the door",
+  "reason": "not_delivered",
+  "set": "hard"
+ },
+ {
+  "text": "Did you even ship this?",
+  "reason": "not_delivered",
+  "set": "hard"
+ },
+ {
+  "text": "My sister already gave me one, so this is spare",
+  "reason": "changed_mind",
+  "set": "hard"
+ },
+ {
+  "text": "Works fine but I regret buying it",
+  "reason": "changed_mind",
+  "set": "hard"
+ },
+ {
+  "text": "It is nice but too big for my table",
+  "reason": "changed_mind",
+  "set": "hard"
+ },
+ {
+  "text": "What is wrong with your website",
+  "reason": "other",
+  "set": "hard"
+ },
+ {
+  "text": "I was charged twice for this",
+  "reason": "other",
+  "set": "hard"
+ },
+ {
+  "text": "Is there a different phone number I can call",
+  "reason": "other",
+  "set": "hard"
+ }
+]

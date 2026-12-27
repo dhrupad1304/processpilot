@@ -1,0 +1,57 @@
+# The business process, written as data. Change a limit here and the API, both
+# assistants and the Orchestrate tools follow it. Rules run top to bottom; the first match wins.
+id: refund_request
+name: Customer refund request
+version: 1
+reasons: [damaged, wrong_item, not_delivered, changed_mind, other]
+rules:
+  - id: R1
+    when: [{field: already_refunded, op: eq, value: true}]
+    outcome: reject
+    policy: "5"
+    explain: This order has already been refunded.
+  - id: R2
+    when: [{field: final_sale, op: eq, value: true}, {field: reason, op: in, value: [changed_mind]}]
+    outcome: reject
+    policy: "4"
+    explain: Final-sale items cannot be returned for a change of mind.
+  - id: R3
+    when: [{field: confidence, op: lt, value: 0.6}]
+    outcome: manual_review
+    policy: "6"
+    explain: The reason for the refund is unclear, so a person needs to check it.
+  - id: R4
+    when: [{field: reason, op: in, value: [other]}]
+    outcome: manual_review
+    policy: "6"
+    explain: The reason is not covered by an automatic rule.
+  - id: R5
+    when: [{field: reason, op: in, value: [not_delivered]}]
+    outcome: manual_review
+    policy: "3"
+    explain: Missing deliveries are checked with the courier first.
+  - id: R6
+    when: [{field: reason, op: in, value: [changed_mind]}, {field: days_since_delivery, op: gt, value: 14}]
+    outcome: reject
+    policy: "1"
+    explain: The 14-day change-of-mind window has passed.
+  - id: R7
+    when: [{field: reason, op: in, value: [damaged, wrong_item]}, {field: days_since_delivery, op: gt, value: 30}]
+    outcome: manual_review
+    policy: "2"
+    explain: Reported after the 30-day window for damaged or wrong items.
+  - id: R8
+    when: [{field: amount_inr, op: gt, value: 5000}]
+    outcome: manual_review
+    policy: "6"
+    explain: Refunds above INR 5,000 need human approval.
+  - id: R9
+    when: [{field: refunds_last_90_days, op: gte, value: 3}]
+    outcome: manual_review
+    policy: "6"
+    explain: The customer has had three or more refunds in 90 days.
+default:
+  id: R0
+  outcome: auto_approve
+  policy: "6"
+  explain: The request meets every condition for automatic approval.

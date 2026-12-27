@@ -1,0 +1,205 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "ProcessPilot agent_assist",
+    "description": "Refund process automation with User Assist and Agent Assist.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://YOUR-APP-URL.example.com"
+    }
+  ],
+  "paths": {
+    "/agent-assist/queue": {
+      "get": {
+        "summary": "Queue",
+        "description": "List refund cases waiting for a support agent, oldest first.",
+        "operationId": "list_cases_for_review",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Queue"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/agent-assist/cases/{case_id}": {
+      "get": {
+        "summary": "Brief",
+        "description": "Prepare a support agent for a case: summary, next best action, policy section and a draft reply.",
+        "operationId": "get_agent_brief",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Case Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentBrief"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Queue": {
+        "properties": {
+          "cases": {
+            "items": {
+              "$ref": "#/components/schemas/CaseResult"
+            },
+            "type": "array",
+            "title": "Cases"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cases"
+        ],
+        "title": "Queue"
+      },
+      "AgentBrief": {
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "title": "Case Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "next_best_action": {
+            "type": "string",
+            "title": "Next Best Action"
+          },
+          "draft_reply": {
+            "type": "string",
+            "title": "Draft Reply"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/PolicySection"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          }
+        },
+        "type": "object",
+        "required": [
+          "case_id",
+          "status",
+          "summary",
+          "next_best_action",
+          "draft_reply",
+          "policy",
+          "source"
+        ],
+        "title": "AgentBrief"
+      },
+      "CaseResult": {
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "title": "Case Id"
+          },
+          "order_id": {
+            "type": "string",
+            "title": "Order Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "approved, pending_review or rejected"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          },
+          "policy_section": {
+            "type": "string",
+            "title": "Policy Section"
+          }
+        },
+        "type": "object",
+        "required": [
+          "case_id",
+          "order_id",
+          "status",
+          "reason",
+          "explanation",
+          "policy_section"
+        ],
+        "title": "CaseResult"
+      },
+      "PolicySection": {
+        "properties": {
+          "section": {
+            "type": "string",
+            "title": "Section"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "section",
+          "title",
+          "text"
+        ],
+        "title": "PolicySection"
+      }
+    },
+    "securitySchemes": {
+      "APIKeyHeader": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-api-key"
+      }
+    }
+  }
+}

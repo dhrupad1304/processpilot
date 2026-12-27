@@ -1,0 +1,82 @@
+[
+ {
+  "order_id": "ORD-1001",
+  "email": "asha@example.com",
+  "item": "Bluetooth speaker",
+  "amount_inr": 1899,
+  "days_since_delivery": 5,
+  "final_sale": false,
+  "already_refunded": false,
+  "refunds_last_90_days": 0
+ },
+ {
+  "order_id": "ORD-1002",
+  "email": "ravi@example.com",
+  "item": "Office chair",
+  "amount_inr": 8499,
+  "days_since_delivery": 9,
+  "final_sale": false,
+  "already_refunded": false,
+  "refunds_last_90_days": 0
+ },
+ {
+  "order_id": "ORD-1003",
+  "email": "meera@example.com",
+  "item": "Running shoes",
+  "amount_inr": 2999,
+  "days_since_delivery": 21,
+  "final_sale": false,
+  "already_refunded": false,
+  "refunds_last_90_days": 1
+ },
+ {
+  "order_id": "ORD-1004",
+  "email": "john@example.com",
+  "item": "Clearance jacket",
+  "amount_inr": 1499,
+  "days_since_delivery": 4,
+  "final_sale": true,
+  "already_refunded": false,
+  "refunds_last_90_days": 0
+ },
+ {
+  "order_id": "ORD-1005",
+  "email": "sara@example.com",
+  "item": "Phone case",
+  "amount_inr": 499,
+  "days_since_delivery": 2,
+  "final_sale": false,
+  "already_refunded": true,
+  "refunds_last_90_days": 1
+ },
+ {
+  "order_id": "ORD-1006",
+  "email": "vikram@example.com",
+  "item": "Headphones",
+  "amount_inr": 2499,
+  "days_since_delivery": 6,
+  "final_sale": false,
+  "already_refunded": false,
+  "refunds_last_90_days": 3
+ },
+ {
+  "order_id": "ORD-1007",
+  "email": "neha@example.com",
+  "item": "Mixer grinder",
+  "amount_inr": 3799,
+  "days_since_delivery": 41,
+  "final_sale": false,
+  "already_refunded": false,
+  "refunds_last_90_days": 0
+ },
+ {
+  "order_id": "ORD-1008",
+  "email": "arjun@example.com",
+  "item": "Desk lamp",
+  "amount_inr": 999,
+  "days_since_delivery": 12,
+  "final_sale": false,
+  "already_refunded": false,
+  "refunds_last_90_days": 0
+ }
+]

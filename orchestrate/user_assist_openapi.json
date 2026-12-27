@@ -1,0 +1,258 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "ProcessPilot user_assist",
+    "description": "Refund process automation with User Assist and Agent Assist.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://YOUR-APP-URL.example.com"
+    }
+  ],
+  "paths": {
+    "/user-assist/refunds": {
+      "post": {
+        "summary": "Submit",
+        "description": "Submit a refund request and get the decision. Needs the order number, the order email and the customer's reason. If the order already has a case, that case is returned.",
+        "operationId": "submit_refund_request",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefundRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseResult"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/user-assist/case-status": {
+      "post": {
+        "summary": "Case Status",
+        "description": "Get the status of a refund case. Needs the case number and the order email.",
+        "operationId": "get_refund_status",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CaseLookup"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseResult"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/user-assist/policy": {
+      "post": {
+        "summary": "Policy",
+        "description": "Answer a question about the refund policy, with the policy section it came from.",
+        "operationId": "ask_refund_policy",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Question"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyAnswer"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "RefundRequest": {
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Order Id",
+            "description": "Order number, for example ORD-1001"
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Email",
+            "description": "Email address used for the order"
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Message",
+            "description": "The customer's own words about why they want a refund"
+          }
+        },
+        "type": "object",
+        "required": [
+          "order_id",
+          "email",
+          "message"
+        ],
+        "title": "RefundRequest"
+      },
+      "CaseResult": {
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "title": "Case Id"
+          },
+          "order_id": {
+            "type": "string",
+            "title": "Order Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "approved, pending_review or rejected"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          },
+          "policy_section": {
+            "type": "string",
+            "title": "Policy Section"
+          }
+        },
+        "type": "object",
+        "required": [
+          "case_id",
+          "order_id",
+          "status",
+          "reason",
+          "explanation",
+          "policy_section"
+        ],
+        "title": "CaseResult"
+      },
+      "Question": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Question",
+            "description": "A question about the refund policy"
+          }
+        },
+        "type": "object",
+        "required": [
+          "question"
+        ],
+        "title": "Question"
+      },
+      "CaseLookup": {
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Case Id",
+            "description": "Case number returned when the request was made"
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Email",
+            "description": "Email address used for the order"
+          }
+        },
+        "type": "object",
+        "required": [
+          "case_id",
+          "email"
+        ],
+        "title": "CaseLookup"
+      },
+      "PolicyAnswer": {
+        "properties": {
+          "answer": {
+            "type": "string",
+            "title": "Answer"
+          },
+          "policy_section": {
+            "type": "string",
+            "title": "Policy Section"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          }
+        },
+        "type": "object",
+        "required": [
+          "answer",
+          "policy_section",
+          "source"
+        ],
+        "title": "PolicyAnswer"
+      }
+    },
+    "securitySchemes": {
+      "APIKeyHeader": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-api-key"
+      }
+    }
+  }
+}

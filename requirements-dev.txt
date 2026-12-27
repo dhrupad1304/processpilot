@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest>=8,<9
+openapi-spec-validator>=0.7,<1
+ibm-watsonx-orchestrate==3.0.0
