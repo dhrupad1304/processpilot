@@ -10,6 +10,14 @@ ProcessPilot turns a written business process into a working AI assistant. The e
 The company, orders and policy are fictional. "User Assist" and "Agent Assist" describe the two kinds of help here.
 They are not IBM's own accelerators, and this project does not use IBM's internal IDCP or Consulting Advantage platforms.
 
+## Screenshots
+
+These show the local app running offline, without Granite.
+
+| User Assist: refund approved by the rules | Agent Assist: case waiting for a person |
+|---|---|
+| ![A customer's refund for a damaged speaker is approved, and a policy question is answered](docs/screenshots/user-assist.png) | ![A support agent sees the case summary, next step, policy, draft reply and decision buttons](docs/screenshots/agent-assist.png) |
+
 ## How it works
 
 ```mermaid
